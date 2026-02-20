@@ -3,10 +3,25 @@
 */
 
 /* 
-    1. let & const sont block-scoped, var est function-scoped.
+    1. let & const sont "block-scoped", var est "function-scoped".
 */
+if (true) {
+    var test = "Hello World";
+    let test2 = "Test 2";
+    const test3 = "Test 3";
+}
+console.log(test); // test est accessible ici, car var est function-scoped, il est donc accessible dans tout le contexte d'exécution de la fonction ou du script global.
+console.log(test2); // test2 n'est pas accessible ici.
+console.log(test3); // test3 n'est pas accessible ici.
 
-
+function foo() {
+    var number = 42;
+    let number2 = 24;   
+    const number3 = 12;
+}
+console.log(number); // number n'est pas accessible ici.
+console.log(number2); // number2 n'est pas accessible ici.
+console.log(number3); // number3 n'est pas accessible ici.
 
 /* 
     2. On ne peut pas déclarer de const vide, contrairement à let ou var.
